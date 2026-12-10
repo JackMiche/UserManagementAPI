@@ -1,0 +1,61 @@
+@UserManagementAPI_HostAddress = http://localhost:5210
+@token = techhive-dev-token-12345
+
+### List all users (valid token)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### List all users WITHOUT a token -> 401 { "error": "Unauthorized." }
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+
+### List all users with a WRONG token -> 401
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer wrong-token
+Accept: application/json
+
+### Get a single user by id
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### Create a new user
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Grace",
+  "lastName": "Hopper",
+  "email": "grace.hopper@techhive.com",
+  "department": "IT"
+}
+
+### Update an existing user
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "Ada",
+  "lastName": "Lovelace",
+  "email": "ada.lovelace@techhive.com",
+  "department": "Engineering"
+}
+
+### Delete a user by id
+DELETE {{UserManagementAPI_HostAddress}}/api/users/2
+Authorization: Bearer {{token}}
+
+### Validation failure (missing/invalid fields -> 400)
+POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "Doe",
+  "email": "not-an-email",
+  "department": "HR"
+}
